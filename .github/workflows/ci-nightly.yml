@@ -33,6 +33,7 @@ jobs:
     name: Resolve SHA
     if: github.repository_owner == 'cupy'
     runs-on: ubuntu-22.04
+    timeout-minutes: 10
     permissions:
       contents: read
       actions: read
@@ -122,6 +123,7 @@ jobs:
       needs.resolve.result == 'success' &&
       needs.resolve.outputs.skip != 'true'
     runs-on: ubuntu-22.04
+    timeout-minutes: 15
     permissions:
       contents: read
       statuses: write
@@ -228,6 +230,7 @@ jobs:
       needs.resolve.outputs.skip != 'true' &&
       needs.resolve.outputs.branch == 'main'
     runs-on: ubuntu-22.04
+    timeout-minutes: 20
     permissions:
       contents: read
       actions: read
